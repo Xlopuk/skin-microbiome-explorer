@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Skin Microbiome Explorer (Test Task)
 
-## Getting Started
+Small React + Next.js (App Router) app that:
 
-First, run the development server:
+- Displays a list of microorganisms (bacteria + fungi)
+- Filters by type: all / bacteria / fungi
+- Sorts by relative abundance (asc/desc)
+- Shows basic info: name, type, abundance %, role (beneficial / neutral / pathogenic)
+
+### How to run locally
+
+From the `skin-microbiome-explorer/` folder:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Time spent
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+About **2–3 hours** (implementation + small refactors for readability).
 
-## Learn More
+### What I would improve with more time
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Testing**: unit tests for sorting/filtering + basic component tests.
+- **Better UI primitives**: small `Card`, `Badge/Chip`, and `SegmentedControl` components (and/or `clsx` for class composition).
+- **Accessibility**: keyboard-friendly segmented controls, focus states, and `aria-pressed` for toggle buttons.
+- **Data + types**: move UI mappings (like role → label/colors) to a dedicated module and consider i18n-friendly labels.
+- **Performance/UX**: persist filter/sort in URL query params for shareable state.
